@@ -7,11 +7,12 @@
 <meta name="claude:search" content="Afinador de guitarra automático para el celular: escucha con el micrófono, reconoce sola la cuerda que suena y la marca en un clavijero dibujado, con una aguja que indica si está baja, alta o afinada. Filtra el ruido y las voces de alrededor. Incluye modo manual con tonos de referencia y afinaciones Drop D, Eb y Open G.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1c120d">
+<meta name="theme-color" content="#0a0d0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1c120d;--panel:#2a1a12;--ink:#f6ede3;--mute:#b89c88;--ok:#46e07f;--lo:#ffb020;--hi:#ff5a3c;--ring:#5a3a2a}
+:root{color-scheme:dark;--bg:#0a0d0a;--panel:#131a14;--ink:#e6eee2;--mute:#8d9e8a;--ok:#5fd35a;--olive:#6b7f3a;--lo:#e8b13a;--hi:#e0563b;--ring:#2c3a2a}
+body{background:radial-gradient(120% 70% at 50% 0%,#18231a 0%,#0a0d0a 60%) fixed}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
@@ -20,7 +21,7 @@ button,select{font:inherit;color:inherit}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pill{position:relative;border:2px solid var(--ring);border-radius:999px;background:var(--panel);min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600}
 .pill select{position:absolute;inset:0;opacity:0;font-size:16px;width:100%}
-.auto{display:flex;align-items:center;gap:10px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.5px;color:var(--mute);background:none;border:0;min-height:44px;cursor:pointer;padding:0}
+.auto{display:flex;align-items:center;gap:10px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:1px;color:var(--mute);background:none;border:0;min-height:44px;cursor:pointer;padding:0}
 .sw{width:54px;height:32px;border-radius:16px;background:var(--ring);position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
 .auto[aria-pressed=true]{color:var(--ok)}
@@ -34,7 +35,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dial{position:relative;height:40px;margin:12px 4px 2px}
 .dial i{position:absolute;bottom:4px;width:2px;background:#ffffff40;transform:translateX(-1px)}
 .dial::before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hi),var(--lo) 35%,var(--ok) 47%,var(--ok) 53%,var(--lo) 65%,var(--hi));opacity:.55}
-.zone{position:absolute;left:45%;width:10%;bottom:0;height:40px;border-radius:8px;background:#46e07f22;border:1px solid #46e07f66}
+.zone{position:absolute;left:45%;width:10%;bottom:0;height:40px;border-radius:8px;background:#5fd35a1f;border:1px solid #5fd35a66}
 .needle{position:absolute;left:50%;bottom:0;width:6px;height:40px;margin-left:-3px;border-radius:3px;background:#777;transition:left .1s linear,background .15s}
 .scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;padding:0 2px}
 .scale span:first-child::before{content:"♭ "}.scale span:last-child::after{content:" ♯"}
@@ -42,14 +43,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .col{display:flex;flex-direction:column;gap:22px;align-items:center}
 .str{width:64px;height:64px;border-radius:50%;border:3px solid var(--ring);background:var(--panel);font:700 28px "Barlow Condensed",sans-serif;cursor:pointer;position:relative;transition:border-color .15s,background .15s,transform .15s}
 .str small{position:absolute;bottom:5px;left:0;right:0;font:500 11px Barlow,sans-serif;color:var(--mute)}
-.str.act{border-color:var(--ink);background:#4a2d1f;transform:scale(1.08)}
+.str.act{border-color:var(--olive);background:#1d2a1c;transform:scale(1.08)}
 .str.act.good{border-color:var(--ok)}
-.str.done::after{content:"✓";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#10301c;font:700 14px/22px Barlow,sans-serif}
+.str.done::after{content:"✓";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#0a1f0b;font:700 14px/22px Barlow,sans-serif}
 .hs{display:block;width:min(46vw,200px);height:auto}
-.start{position:fixed;inset:0;background:#1c120dee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5}
+.start{position:fixed;inset:0;background:#0a0d0af2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5}
 .start h1{font:700 40px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .start p{color:var(--mute);max-width:320px;margin:0}
-.big{min-height:56px;padding:0 28px;border-radius:16px;border:0;background:var(--ok);color:#10301c;font-weight:700;font-size:19px;cursor:pointer}
+.big{min-height:56px;padding:0 28px;border-radius:16px;border:0;background:var(--ok);color:#0a1f0b;font-weight:700;font-size:19px;cursor:pointer}
 .err{color:#ffc2b3;font-size:15px;max-width:340px}
 .sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;z-index:4;max-width:480px;margin:0 auto;box-shadow:0 -10px 40px #0008}
 .sheet.open{transform:none}
@@ -170,13 +171,47 @@ function audio(){
   if(ctx.state!=="running")ctx.resume().catch(()=>{});
   return ctx;
 }
+/* Cuerda de guitarra acústica: armónicos según el punto de pulsación,
+   los agudos se apagan antes, golpe suave del dedo y resonancia de la caja */
+let body=null;
+function bodyChain(c){
+  if(body)return body;
+  const inp=c.createGain();
+  const b1=c.createBiquadFilter();b1.type="peaking";b1.frequency.value=105;b1.Q.value=1.6;b1.gain.value=7;
+  const b2=c.createBiquadFilter();b2.type="peaking";b2.frequency.value=230;b2.Q.value=1.4;b2.gain.value=4;
+  const b3=c.createBiquadFilter();b3.type="peaking";b3.frequency.value=2600;b3.Q.value=.8;b3.gain.value=-4;
+  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;
+  const out=c.createGain();out.gain.value=.9;
+  inp.connect(b1).connect(b2).connect(b3).connect(lp).connect(out);
+  /* reverberación corta de cuarto */
+  const sr=c.sampleRate,L=Math.floor(sr*.7),ir=c.createBuffer(2,L,sr);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let n=0;n<L;n++)d[n]=(Math.random()*2-1)*Math.exp(-n/(sr*.12))}
+  const cv=c.createConvolver();cv.buffer=ir;const wet=c.createGain();wet.gain.value=.12;
+  lp.connect(cv).connect(wet).connect(out);
+  out.connect(c.destination);
+  return body=inp;
+}
 function pluck(f){
-  const c=audio(),sr=c.sampleRate,len=Math.floor(sr*2.4),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);
-  const N=Math.round(sr/f),r=new Float32Array(N);for(let i=0;i<N;i++)r[i]=Math.random()*2-1;
-  let p=0;for(let i=0;i<len;i++){const n=(p+1)%N;d[i]=r[p]*.6;r[p]=.4985*(r[p]+r[n]);p=n}
+  const c=audio(),sr=c.sampleRate,len=Math.floor(sr*3),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);
+  const beta=.18,B=.00006,H=Math.min(40,Math.floor(6000/f));
+  for(let n=1;n<=H;n++){
+    const fn=n*f*Math.sqrt(1+B*n*n),w=2*Math.PI*fn/sr;
+    const amp=Math.abs(Math.sin(n*Math.PI*beta))/n**1.5;
+    const dec=.9+.28*n**1.35+fn/900;
+    const ph=Math.random()*6.28;
+    const steps=Math.min(len,Math.floor(sr*7/dec));
+    const k=Math.exp(-dec/sr);let a=amp;
+    for(let t=0;t<steps;t++){d[t]+=a*Math.sin(w*t+ph);a*=k}
+  }
+  /* golpe del dedo: ruido corto y opaco */
+  let lpn=0;const th=Math.floor(sr*.025);
+  for(let t=0;t<th;t++){lpn+=.08*((Math.random()*2-1)-lpn);d[t]+=lpn*1.6*(1-t/th)}
+  const at=Math.floor(sr*.003);for(let t=0;t<at;t++)d[t]*=t/at;
+  let pk=0;for(let t=0;t<len;t++)pk=Math.max(pk,Math.abs(d[t]));
+  for(let t=0;t<len;t++)d[t]*=.75/pk;
   if(tone)try{tone.stop()}catch(e){}
-  const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();tone=s;
-  muteUntil=performance.now()+2600; /* no escuchar nuestro propio tono */
+  const s=c.createBufferSource();s.buffer=b;s.connect(bodyChain(c));s.start();tone=s;
+  muteUntil=performance.now()+3000; /* no escuchar nuestro propio tono */
 }
 document.querySelector(".head").addEventListener("click",e=>{
   const b=e.target.closest(".str");if(!b)return;
@@ -295,7 +330,7 @@ $("go").onclick=async()=>{
   }catch(e){
     $("err").textContent="No se pudo usar el micrófono. En iPhone: Ajustes › Safari › Micrófono › Permitir, y recarga la página. Mientras tanto puedes quitar AUTO y tocar las cuerdas para oír cada nota.";
     $("go").textContent="Intentar de nuevo";
-    const s=document.createElement("button");s.className="big";s.style.background="#5a3a2a";s.style.color="#f6ede3";s.textContent="Usar solo tonos";
+    const s=document.createElement("button");s.className="big";s.style.background="#2c3a2a";s.style.color="#e6eee2";s.textContent="Usar solo tonos";
     s.onclick=()=>{$("start").style.display="none";setAuto(false)};
     if(!$("start").querySelector(".big+.big"))$("go").after(s);
   }
